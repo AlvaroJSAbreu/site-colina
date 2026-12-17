@@ -1,1 +1,4 @@
 .DS_Store
+# Fotos originais do iPhone (pesadas e com localização GPS)
+*.heic
+*.HEIC
