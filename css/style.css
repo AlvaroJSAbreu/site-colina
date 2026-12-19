@@ -8,6 +8,7 @@
     --fonte-titulo: 'Playfair Display', Georgia, serif;
     --fonte-texto: Montserrat, Arial, sans-serif;
     --largura-max: 1200px;
+    --apagado: #B9AEBF;
 }
 
 body {
@@ -21,18 +22,66 @@ body {
 header {
     background-color: var(--escuro);
     color: var(--claro);
-    padding: 20px;
+    padding: 14px 0;
+}
+
+.barra-aviso {
+    background-color: var(--dourado);
+    color: var(--escuro);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    padding: 8px 16px;
+}
+
+.container {
+    max-width: var(--largura-max);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.cabecalho {
     display: flex;
-    flex-direction: row;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 12px;
     align-items: center;
+    gap: 16px;
+}
+
+.logo img {
+    height: 56px;
+    display: block;
+}
+
+.botao {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.botao-dourado {
+    background-color: var(--dourado);
+    color: var(--escuro);
+}
+
+.botao-cabecalho {
+    display: none;
 }
 
 nav a {
     color: var(--claro);
     text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+nav a[aria-current="page"] {
+    color: var(--dourado);
 }
 
 h1 {
@@ -67,19 +116,43 @@ img {
 footer {
     background-color: var(--escuro);
     color: var(--claro);
-    padding: 20px;
-    text-align: center;
+    padding: 56px 0 32px;
+    font-size: 14px;
 }
 
 footer a {
     color: var(--dourado);
 }
 
-.logo {
-    font-family: var(--fonte-titulo);
-    font-size: 1.5rem;
-    font-weight: bold;
+.rodape {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.rodape p {
     margin: 0;
+}
+
+.rodape-logo {
+    height: 88px;
+}
+
+.rodape .rodape-titulo {
+    margin-bottom: 8px;
+    color: var(--dourado);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.rodape-copy {
+    margin-top: 40px;
+    margin-bottom: 0;
+    font-size: 13px;
+    color: var(--apagado);
 }
 
 nav ul {
@@ -160,11 +233,10 @@ nav {
 
 @media (min-width: 768px) {
 
-    header {
-        flex-direction: row;
-        justify-content: space-between;
+    .botao-cabecalho {
+        display: inline-block;
     }
-
+    
     nav ul {
         justify-content: flex-end;
     }
