@@ -1,14 +1,26 @@
+:root {
+    --escuro: #110814;
+    --dourado: #D3AC5B;
+    --dourado-texto: #7A5C22;
+    --fundo: #F7F5F0;
+    --texto: #2B2B2B;
+    --claro: #EDEDEB;
+    --fonte-titulo: 'Playfair Display', Georgia, serif;
+    --fonte-texto: Montserrat, Arial, sans-serif;
+    --largura-max: 1200px;
+}
+
 body {
-    background-color: #F7F5F0;
-    color: #2B2B2B;
-    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--fundo);
+    color: var(--texto);
+    font-family: var(--fonte-texto);
     line-height: 1.6;
     margin: 0;
 }
 
 header {
-    background-color: #141414;
-    color: #EDEDEB;
+    background-color: var(--escuro);
+    color: var(--claro);
     padding: 20px;
     display: flex;
     flex-direction: row;
@@ -19,7 +31,7 @@ header {
 }
 
 nav a {
-    color: #EDEDEB;
+    color: var(--claro);
     text-decoration: none;
 }
 
@@ -29,8 +41,8 @@ h1 {
 
 h1,
 h2 {
-    font-family: Georgia, serif;
-    color: #141414;
+    font-family: var(--fonte-titulo);
+    color: var(--escuro);
 }
 
 main {
@@ -53,18 +65,18 @@ img {
 }
 
 footer {
-    background-color: #141414;
-    color: #EDEDEB;
+    background-color: var(--escuro);
+    color: var(--claro);
     padding: 20px;
     text-align: center;
 }
 
 footer a {
-    color: #B3976A;
+    color: var(--dourado);
 }
 
 .logo {
-    font-family: Georgia, serif;
+    font-family: var(--fonte-titulo);
     font-size: 1.5rem;
     font-weight: bold;
     margin: 0;
@@ -109,7 +121,7 @@ nav ul {
 }
 
 nav a:hover {
-    color: #B3976A;
+    color: var(--dourado);
 }
 
 .loja h2 {
@@ -132,7 +144,7 @@ nav a:hover {
 .menu-botao {
     background: none;
     border: none;
-    color: #EDEDEB;
+    color: var(--claro);
     font-size: 1.8rem;
     cursor: pointer;
 }
