@@ -23,6 +23,10 @@
     <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/menu.js" defer></script>
+    <script src="js/dados-lojas.js" defer></script>
+    <script src="js/dados-produtos.js" defer></script>
+    <script src="js/pedido.js" defer></script>
+    <script src="js/produtos.js" defer></script>
 </head>
 <body>
 
@@ -46,7 +50,57 @@
             <a href="lojas.html#lojas" class="botao botao-dourado botao-cabecalho">Pedir pelo WhatsApp</a>
         </div>
     </header>
-    <main id="conteudo"></main>
+    <main id="conteudo">
+        <div class="container cabecalho-pagina">
+            <nav class="trilha" aria-label="Trilha de navegação">
+                <ol>
+                    <li><a href="index.html">Início</a></li>
+                    <li aria-current="page">Produtos</li>
+                </ol>
+            </nav>
+            <h1>Produtos</h1>
+            <p>Vinhos, queijos, frios, mercearia fina, chocolates e opções saudáveis. Escolha uma categoria e peça pelo
+                WhatsApp na loja mais perto de você.</p>
+        </div>
+
+        <!-- Os produtos vêm de js/dados-produtos.js. -->
+        <section class="container secao-produtos" aria-labelledby="categoria-nome">
+            <div class="abas" id="abas-categorias" role="group" aria-label="Categorias" hidden></div>
+
+            <div class="categoria-atual">
+                <h2 id="categoria-nome">Todos os produtos</h2>
+                <p id="categoria-descricao"></p>
+            </div>
+
+            <div class="barra-filtro" id="barra-filtro" hidden>
+                <p id="contagem-produtos" aria-live="polite"></p>
+                <button type="button" id="filtro-importados" class="filtro-importados" aria-pressed="false">Só
+                    importados</button>
+            </div>
+
+            <ul class="grade-produtos" id="lista-produtos"></ul>
+            <p class="aviso-vazio" id="sem-produtos" hidden></p>
+            <noscript>
+                <p class="aviso-sem-js">Para ver os produtos, ative o JavaScript do navegador ou fale com uma de nossas
+                    lojas pelo WhatsApp.</p>
+            </noscript>
+
+            <div class="chamada">
+                <div>
+                    <h2>Não encontrou o que procura?</h2>
+                    <p>Nossas lojas têm muito mais do que cabe aqui. Pergunte pelo WhatsApp.</p>
+                </div>
+                <div class="chamada-botoes">
+                    <a class="botao botao-dourado" href="https://wa.me/5532988149867?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Colina%20e%20queria%20saber%20se%20voc%C3%AAs%20t%C3%AAm%20um%20produto." target="_blank" rel="noopener noreferrer"><span
+                            class="visualmente-oculto">WhatsApp da loja </span>Itamar Franco</a>
+                    <a class="botao botao-dourado" href="https://wa.me/5532984639376?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Colina%20e%20queria%20saber%20se%20voc%C3%AAs%20t%C3%AAm%20um%20produto." target="_blank" rel="noopener noreferrer"><span
+                            class="visualmente-oculto">WhatsApp da loja </span>São Pedro</a>
+                    <a class="botao botao-dourado" href="https://wa.me/5532999151522?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Colina%20e%20queria%20saber%20se%20voc%C3%AAs%20t%C3%AAm%20um%20produto." target="_blank" rel="noopener noreferrer"><span
+                            class="visualmente-oculto">WhatsApp da loja </span>Olegário Maciel</a>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer>
         <div class="container rodape">
