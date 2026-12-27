@@ -1,0 +1,5 @@
+# Todos os buscadores podem ler o site.
+# Quando o site tiver domínio, acrescente a linha do mapa do site, com o endereço certo:
+# Sitemap: https://www.SEU-DOMINIO.com.br/sitemap.xml
+User-agent: *
+Allow: /

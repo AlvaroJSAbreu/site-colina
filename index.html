@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Regra de segurança: o navegador só aceita arquivos do próprio site. Veja o README.md antes de mudar. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Colina Mercado Gourmet | Empório gourmet em Juiz de Fora</title>
     <meta name="description" content="Vinhos, queijos, frios, cestas e produtos importados em três lojas em Juiz de Fora. Pedidos e entregas pelo WhatsApp.">
@@ -65,8 +65,10 @@
 
             <div class="slides" aria-live="off">
                 <div class="slide" role="group" aria-roledescription="destaque" aria-label="1 de 3">
-                    <img class="slide-fundo" src="img/fachada-olegario-maciel.jpg" alt="" width="1200" height="1600"
-                        fetchpriority="high">
+                    <img class="slide-fundo" src="img/banner-olegario-1200.jpg"
+                        srcset="img/banner-olegario-600.jpg 600w, img/banner-olegario-800.jpg 800w, img/banner-olegario-1200.jpg 1200w"
+                        sizes="100vw"
+                        alt="" width="1200" height="1600" fetchpriority="high">
                     <div class="slide-sombra"></div>
                     <div class="slide-conteudo">
                         <p class="sobretitulo">Desde 2008 em Juiz de Fora</p>

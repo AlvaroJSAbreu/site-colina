@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Regra de segurança: o navegador só aceita arquivos do próprio site. Veja o README.md antes de mudar. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Nossas lojas em Juiz de Fora | Colina Mercado Gourmet</title>
     <meta name="description" content="Endereços, horários e WhatsApp das lojas Itamar Franco, São Pedro e Olegário Maciel do Colina Mercado Gourmet, em Juiz de Fora.">
@@ -68,7 +68,7 @@
                     <img class="cartao-loja-foto" src="img/fachada-itamar-franco-800.jpg"
                         srcset="img/fachada-itamar-franco-800.jpg 800w, img/fachada-itamar-franco.jpg 1600w"
                         sizes="(min-width: 1200px) 368px, (min-width: 768px) 31vw, calc(100vw - 48px)"
-                        alt="Fachada da loja Itamar Franco" width="800" height="600">
+                        alt="Fachada da loja Itamar Franco" width="800" height="600" fetchpriority="high">
                     <div class="cartao-loja-corpo">
                         <h2>Itamar Franco</h2>
                         <p class="loja-status" data-loja="itamar"></p>
