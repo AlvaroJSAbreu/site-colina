@@ -4,26 +4,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nossas lojas | Colina Mercado Gourmet</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600&display=swap">
+    <!-- Regra de segurança: o navegador só aceita arquivos do próprio site. Veja o README.md antes de mudar. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Nossas lojas em Juiz de Fora | Colina Mercado Gourmet</title>
+    <meta name="description" content="Endereços, horários e WhatsApp das lojas Itamar Franco, São Pedro e Olegário Maciel do Colina Mercado Gourmet, em Juiz de Fora.">
+    <meta name="theme-color" content="#110814">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Colina Mercado Gourmet">
+    <meta property="og:title" content="Nossas lojas em Juiz de Fora | Colina Mercado Gourmet">
+    <meta property="og:description" content="Endereços, horários e WhatsApp das lojas Itamar Franco, São Pedro e Olegário Maciel do Colina Mercado Gourmet, em Juiz de Fora.">
+    <!-- Quando o site tiver domínio, complete aqui o endereço da página e da imagem de compartilhamento (veja o README.md). -->
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="preload" href="fonts/colina-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/lojas.js" defer></script>
     <script src="js/menu.js" defer></script>
+    <script src="js/dados-lojas.js" defer></script>
+    <script src="js/lojas.js" defer></script>
 </head>
-
 <body>
 
-    <div class="barra-aviso">Pedidos e entregas pelo WhatsApp nas três lojas · Pix, cartões, dinheiro e voucher</div>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
 
     <header>
+        <div class="barra-aviso">Pedidos e entregas pelo WhatsApp nas três lojas · Pix, cartões, dinheiro e voucher</div>
         <div class="container cabecalho">
             <a href="index.html" class="logo"><img src="img/logo-colina-transparente-claro.svg"
-                    alt="Colina Mercado Gourmet"></a>
-            <button id="menu-botao" class="menu-botao" aria-label="Abrir menu" aria-expanded="false">☰</button>
-            <nav aria-label="Menu principal">
+                    alt="Colina Mercado Gourmet, página inicial" width="367" height="239"></a>
+            <button type="button" id="menu-botao" class="menu-botao" aria-label="Abrir menu" aria-expanded="false"
+                aria-controls="menu-principal"><span class="menu-icone"></span></button>
+            <nav id="menu-principal" class="menu-principal" aria-label="Menu principal">
                 <ul>
                     <li><a href="index.html">Início</a></li>
                     <li><a href="produtos.html">Produtos</a></li>
@@ -31,81 +45,300 @@
                     <li><a href="lojas.html" aria-current="page">Nossas lojas</a></li>
                 </ul>
             </nav>
-            <a href="lojas.html" class="botao botao-dourado botao-cabecalho">Pedir pelo WhatsApp</a>
+            <a href="lojas.html#lojas" class="botao botao-dourado botao-cabecalho">Pedir pelo WhatsApp</a>
         </div>
     </header>
-
-    <main>
-        <section>
-            <img src="img/logo-colina.jpg" alt="Logotipo do Colina Mercado Gourmet">
+    <main id="conteudo">
+        <div class="container cabecalho-pagina">
+            <nav class="trilha" aria-label="Trilha de navegação">
+                <ol>
+                    <li><a href="index.html">Início</a></li>
+                    <li aria-current="page">Nossas lojas</li>
+                </ol>
+            </nav>
             <h1>Nossas lojas</h1>
-            <p>Conheça todas as unidades do <strong>Colina Mercado Gourmet</strong></p>
-        </section>
-
-        <div class="lojas">
-            <section class="loja">
-                <h2>Itamar Franco</h2>
-                <p id="status-itamar" class="status"></p>
-                <ul>
-                    <li><strong>Endereço</strong><br>Avenida Presidente Itamar Franco 2760</li>
-                    <li><strong>Segunda a sábado</strong><br>das 8h às 22h</li>
-                    <li><strong>Domingos e feriados</strong><br>das 9h às 21h</li>
-                </ul>
-                <p><a href="https://wa.me/5532988149867" target="_blank" class="botao-whatsapp">Pedir pelo WhatsApp</a>
-                </p>
-            </section>
-
-            <section class="loja">
-                <h2>Olegário Maciel</h2>
-                <p id="status-olegario" class="status"></p>
-                <ul>
-                    <li><strong>Endereço</strong><br>Rua Olegário Maciel 1002</li>
-                    <li><strong>Segunda a sexta</strong><br>das 10h às 22h</li>
-                    <li><strong>Sábados, domingos e feriados</strong><br>das 9h às 21h</li>
-                </ul>
-                <p><a href="https://wa.me/5532999151522" target="_blank" class="botao-whatsapp">Pedir pelo WhatsApp</a>
-                </p>
-            </section>
-
-            <section class="loja">
-                <h2>São Pedro</h2>
-                <p id="status-saopedro" class="status"></p>
-                <ul>
-                    <li><strong>Endereço</strong><br>Alameda Engenheiro Gentil Forn 1650</li>
-                    <li><strong>Segunda a sexta</strong><br>das 9h às 21h</li>
-                    <li><strong>Sábados, domingos e feriados</strong><br>das 8h às 20h</li>
-                </ul>
-                <p><a href="https://wa.me/5532984639376" target="_blank" class="botao-whatsapp">Pedir pelo WhatsApp</a>
-                </p>
-            </section>
+            <p>Três lojas em Juiz de Fora com vinhos, queijos, frios, cestas e produtos selecionados. Todas recebem
+                pedidos pelo WhatsApp e fazem entregas.</p>
         </div>
 
-        <section>
-            <h2>Como fazer seu pedido</h2>
-            <ol>
-                <li>Escolha os produtos desejados</li>
-                <li>Mande uma mensagem para uma de nossas lojas pelo WhatsApp</li>
-                <li>Finalize seu pedido e receba os produtos em casa</li>
-            </ol>
+        <section class="container" id="lojas" aria-label="Endereços e horários das lojas">
+            <ul class="grade-lojas">
+            <li>
+                <article class="cartao-loja">
+                    <img class="cartao-loja-foto" src="img/fachada-itamar-franco-800.jpg"
+                        srcset="img/fachada-itamar-franco-800.jpg 800w, img/fachada-itamar-franco.jpg 1600w"
+                        sizes="(min-width: 1200px) 368px, (min-width: 768px) 31vw, calc(100vw - 48px)"
+                        alt="Fachada da loja Itamar Franco" width="800" height="600">
+                    <div class="cartao-loja-corpo">
+                        <h2>Itamar Franco</h2>
+                        <p class="loja-status" data-loja="itamar"></p>
+                        <p>Av. Presidente Itamar Franco, 2760</p>
+                        <dl class="loja-horarios">
+                        <dt>Segunda a sábado</dt>
+                        <dd>8h às 22h</dd>
+                        <dt>Domingos e feriados</dt>
+                        <dd>9h às 21h</dd>
+                        </dl>
+                        <div class="loja-acoes">
+                            <a class="botao botao-dourado" href="https://wa.me/5532988149867?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Colina." target="_blank" rel="noopener noreferrer">WhatsApp<span
+                                    class="visualmente-oculto"> da loja Itamar Franco</span></a>
+                            <a class="botao botao-contorno" href="https://www.google.com/maps/search/?api=1&amp;query=Colina+Mercado+Gourmet%2C+Av.+Presidente+Itamar+Franco%2C+2760%2C+Juiz+de+Fora+-+MG"
+                                target="_blank" rel="noopener noreferrer">Como chegar<span class="visualmente-oculto"> à loja Itamar Franco</span></a>
+                        </div>
+                    </div>
+                </article>
+            </li>
+            <li>
+                <article class="cartao-loja">
+                    <img class="cartao-loja-foto" src="img/fachada-sao-pedro-horizontal-800.jpg"
+                        srcset="img/fachada-sao-pedro-horizontal-800.jpg 800w, img/fachada-sao-pedro-horizontal.jpg 1600w"
+                        sizes="(min-width: 1200px) 368px, (min-width: 768px) 31vw, calc(100vw - 48px)"
+                        alt="Fachada da loja São Pedro, com o Deck" width="800" height="600">
+                    <div class="cartao-loja-corpo">
+                        <h2>São Pedro</h2>
+                        <p class="loja-status" data-loja="sao-pedro"></p>
+                        <p>Alameda Engenheiro Gentil Forn, 1650</p>
+                        <dl class="loja-horarios">
+                        <dt>Segunda a sexta</dt>
+                        <dd>9h às 21h</dd>
+                        <dt>Sábados, domingos e feriados</dt>
+                        <dd>8h às 20h</dd>
+                        </dl>
+                        <p class="loja-extra">Deck com autosserviço: peça no balcão e aproveite.</p>
+                        <div class="loja-acoes">
+                            <a class="botao botao-dourado" href="https://wa.me/5532984639376?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Colina." target="_blank" rel="noopener noreferrer">WhatsApp<span
+                                    class="visualmente-oculto"> da loja São Pedro</span></a>
+                            <a class="botao botao-contorno" href="https://www.google.com/maps/search/?api=1&amp;query=Colina+Mercado+Gourmet%2C+Alameda+Engenheiro+Gentil+Forn%2C+1650%2C+Juiz+de+Fora+-+MG"
+                                target="_blank" rel="noopener noreferrer">Como chegar<span class="visualmente-oculto"> à loja São Pedro</span></a>
+                        </div>
+                    </div>
+                </article>
+            </li>
+            <li>
+                <article class="cartao-loja">
+                    <img class="cartao-loja-foto" src="img/fachada-olegario-maciel-800.jpg"
+                        srcset="img/fachada-olegario-maciel-800.jpg 600w, img/fachada-olegario-maciel.jpg 1200w"
+                        sizes="(min-width: 1200px) 368px, (min-width: 768px) 31vw, calc(100vw - 48px)"
+                        alt="Fachada da loja Olegário Maciel, à noite" width="600" height="800">
+                    <div class="cartao-loja-corpo">
+                        <h2>Olegário Maciel</h2>
+                        <p class="loja-status" data-loja="olegario"></p>
+                        <p>Rua Olegário Maciel, 1002</p>
+                        <dl class="loja-horarios">
+                        <dt>Segunda a sexta</dt>
+                        <dd>10h às 22h</dd>
+                        <dt>Sábados, domingos e feriados</dt>
+                        <dd>9h às 21h</dd>
+                        </dl>
+                        <p class="loja-extra">Mesinhas para um café sem pressa.</p>
+                        <div class="loja-acoes">
+                            <a class="botao botao-dourado" href="https://wa.me/5532999151522?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Colina." target="_blank" rel="noopener noreferrer">WhatsApp<span
+                                    class="visualmente-oculto"> da loja Olegário Maciel</span></a>
+                            <a class="botao botao-contorno" href="https://www.google.com/maps/search/?api=1&amp;query=Colina+Mercado+Gourmet%2C+Rua+Oleg%C3%A1rio+Maciel%2C+1002%2C+Juiz+de+Fora+-+MG"
+                                target="_blank" rel="noopener noreferrer">Como chegar<span class="visualmente-oculto"> à loja Olegário Maciel</span></a>
+                        </div>
+                    </div>
+                </article>
+            </li>
+            </ul>
+        </section>
+
+        <section class="secao" aria-labelledby="titulo-pedido">
+            <div class="container">
+                <p class="sobretitulo">Pedidos</p>
+                <h2 class="titulo-secao" id="titulo-pedido">Como fazer seu pedido</h2>
+                <ol class="passos">
+                    <li>
+                        <h3>Escolha a loja</h3>
+                        <p>Todas as lojas entregam. Escolha a mais perto de você.</p>
+                    </li>
+                    <li>
+                        <h3>Chame no WhatsApp</h3>
+                        <p>Conte o que você procura. A equipe confirma os produtos, o valor e a entrega.</p>
+                    </li>
+                    <li>
+                        <h3>Receba ou retire</h3>
+                        <p>Receba em casa ou retire na loja, como preferir.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="secao secao-branca" aria-labelledby="titulo-entregas">
+            <div class="container">
+                <h2 class="titulo-secao" id="titulo-entregas">Entregas e pagamento</h2>
+                <div class="grade-info">
+                    <div>
+                        <h3>Horário das entregas</h3>
+                        <p>As três lojas entregam a partir de 30 minutos depois da abertura até 30 minutos antes do
+                            fechamento.</p>
+                    </div>
+                    <div>
+                        <h3>Bairros e taxas</h3>
+                        <p>Consulte os bairros atendidos e a taxa de entrega pelo WhatsApp da loja.</p>
+                    </div>
+                    <div>
+                        <h3>Formas de pagamento</h3>
+                        <p>Pix, cartão de crédito e de débito, dinheiro e voucher.</p>
+                    </div>
+                </div>
+            </div>
         </section>
     </main>
 
+    <!-- Dados das lojas para o Google (endereço, telefone e horários).
+         Se um horário mudar, mude aqui também. -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "GroceryStore",
+                "name": "Colina Mercado Gourmet Itamar Franco",
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "Av. Presidente Itamar Franco, 2760",
+                    "addressLocality": "Juiz de Fora",
+                    "addressRegion": "MG",
+                    "addressCountry": "BR"
+                },
+                "telephone": "+55 32 98814-9867",
+                "openingHoursSpecification": [
+                    {
+                        "@type": "OpeningHoursSpecification",
+                        "dayOfWeek": [
+                            "Monday",
+                            "Tuesday",
+                            "Wednesday",
+                            "Thursday",
+                            "Friday",
+                            "Saturday"
+                        ],
+                        "opens": "08:00",
+                        "closes": "22:00"
+                    },
+                    {
+                        "@type": "OpeningHoursSpecification",
+                        "dayOfWeek": [
+                            "Sunday"
+                        ],
+                        "opens": "09:00",
+                        "closes": "21:00"
+                    }
+                ],
+                "paymentAccepted": "Pix, cartão de crédito, cartão de débito, dinheiro, voucher",
+                "currenciesAccepted": "BRL",
+                "sameAs": [
+                    "https://www.instagram.com/colinamercadogourmet/"
+                ]
+            },
+            {
+                "@type": "GroceryStore",
+                "name": "Colina Mercado Gourmet São Pedro",
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "Alameda Engenheiro Gentil Forn, 1650",
+                    "addressLocality": "Juiz de Fora",
+                    "addressRegion": "MG",
+                    "addressCountry": "BR"
+                },
+                "telephone": "+55 32 98463-9376",
+                "openingHoursSpecification": [
+                    {
+                        "@type": "OpeningHoursSpecification",
+                        "dayOfWeek": [
+                            "Monday",
+                            "Tuesday",
+                            "Wednesday",
+                            "Thursday",
+                            "Friday"
+                        ],
+                        "opens": "09:00",
+                        "closes": "21:00"
+                    },
+                    {
+                        "@type": "OpeningHoursSpecification",
+                        "dayOfWeek": [
+                            "Saturday",
+                            "Sunday"
+                        ],
+                        "opens": "08:00",
+                        "closes": "20:00"
+                    }
+                ],
+                "paymentAccepted": "Pix, cartão de crédito, cartão de débito, dinheiro, voucher",
+                "currenciesAccepted": "BRL",
+                "sameAs": [
+                    "https://www.instagram.com/colinamercadogourmet/"
+                ]
+            },
+            {
+                "@type": "GroceryStore",
+                "name": "Colina Mercado Gourmet Olegário Maciel",
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "Rua Olegário Maciel, 1002",
+                    "addressLocality": "Juiz de Fora",
+                    "addressRegion": "MG",
+                    "addressCountry": "BR"
+                },
+                "telephone": "+55 32 99915-1522",
+                "openingHoursSpecification": [
+                    {
+                        "@type": "OpeningHoursSpecification",
+                        "dayOfWeek": [
+                            "Monday",
+                            "Tuesday",
+                            "Wednesday",
+                            "Thursday",
+                            "Friday"
+                        ],
+                        "opens": "10:00",
+                        "closes": "22:00"
+                    },
+                    {
+                        "@type": "OpeningHoursSpecification",
+                        "dayOfWeek": [
+                            "Saturday",
+                            "Sunday"
+                        ],
+                        "opens": "09:00",
+                        "closes": "21:00"
+                    }
+                ],
+                "paymentAccepted": "Pix, cartão de crédito, cartão de débito, dinheiro, voucher",
+                "currenciesAccepted": "BRL",
+                "sameAs": [
+                    "https://www.instagram.com/colinamercadogourmet/"
+                ]
+            }
+        ]
+    }
+    </script>
+
     <footer>
         <div class="container rodape">
-            <img src="img/logo-colina-transparente-claro.svg" alt="Colina Mercado Gourmet" class="rodape-logo">
             <div>
-                <p class="rodape-titulo">WhatsApp</p>
-                <p>Itamar Franco · (32) 98814-9867</p>
-                <p>São Pedro · (32) 98463-9376</p>
-                <p>Olegário Maciel · (32) 99915-1522</p>
+                <img src="img/logo-colina-transparente-claro.svg" alt="Colina Mercado Gourmet" class="rodape-logo"
+                    width="367" height="239" loading="lazy">
+                <p class="rodape-frase">Empório gourmet em Juiz de Fora desde 2008.</p>
+            </div>
+            <div>
+                <p class="rodape-titulo">WhatsApp das lojas</p>
+                <ul>
+                    <li><a href="https://wa.me/5532988149867?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Colina." target="_blank" rel="noopener noreferrer">Itamar Franco · (32) 98814-9867</a></li>
+                    <li><a href="https://wa.me/5532984639376?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Colina." target="_blank" rel="noopener noreferrer">São Pedro · (32) 98463-9376</a></li>
+                    <li><a href="https://wa.me/5532999151522?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Colina." target="_blank" rel="noopener noreferrer">Olegário Maciel · (32) 99915-1522</a></li>
+                </ul>
             </div>
             <div>
                 <p class="rodape-titulo">Siga o Colina</p>
-                <a href="https://www.instagram.com/colinamercadogourmet" target="_blank">@colinamercadogourmet</a>
+                <a href="https://www.instagram.com/colinamercadogourmet/" target="_blank" rel="noopener noreferrer">@colinamercadogourmet</a>
             </div>
         </div>
-        <p class="container rodape-copy">&copy; 2026 Colina Mercado Gourmet · Juiz de Fora, MG</p>
+        <p class="container rodape-copy">&copy; Colina Mercado Gourmet · Juiz de Fora, MG</p>
     </footer>
+
 </body>
 
 </html>

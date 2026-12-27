@@ -1,89 +1,115 @@
-const agora = new Date();
-const hora = agora.getHours();
-const dia = agora.getDay();
+/* =========================================================
+   ABERTA AGORA / FECHADA AGORA
+   Mostra se cada loja está aberta, usando o horário de
+   Juiz de Fora (mesmo que o celular do cliente esteja em
+   outro fuso). Os horários e feriados ficam em dados-lojas.js.
 
-const diaDoMes = String(agora.getDate()).padStart(2, "0");
-const mes = String(agora.getMonth() + 1).padStart(2, "0");
-const hoje = `${diaDoMes}/${mes}`;
+   Para mostrar o status de uma loja em qualquer página, use:
+   <p class="loja-status" data-loja="itamar"></p>
+   (o data-loja é o "id" da loja em dados-lojas.js)
+   ========================================================= */
 
-const feriados = [
-    // Nacionais de data fixa (iguais todo ano)
-    "01/01", // Confraternização Universal
-    "21/04", // Tiradentes
-    "01/05", // Dia do Trabalho
-    "07/09", // Independência
-    "12/10", // Nossa Senhora Aparecida
-    "02/11", // Finados
-    "15/11", // Proclamação da República
-    "20/11", // Consciência Negra
-    "25/12", // Natal
+/* Data e hora atuais em Juiz de Fora */
+function dataEmJuizDeFora() {
+    const agora = new Date();
 
-    // Nacional que muda de data (2027)
-    "26/03", // Sexta-feira Santa
+    try {
+        const partes = new Intl.DateTimeFormat("pt-BR", {
+            timeZone: "America/Sao_Paulo",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            hourCycle: "h23"
+        }).formatToParts(agora);
 
-    // Municipais de Juiz de Fora (2027)
-    "27/05", // Corpus Christi
-    "13/06", // Santo Antônio
+        const valores = {};
+        for (const parte of partes) {
+            valores[parte.type] = parte.value;
+        }
 
-    // Pontos facultativos (2027) - confirmar se as lojas usam horário de feriado
-    "08/02", // Carnaval (segunda)
-    "09/02"  // Carnaval (terça)
-];
-const ehFeriado = feriados.includes(hoje);
-
-const lojas = [
-    {
-        nome: "Itamar Franco",
-        statusId: "status-itamar",
-        abre: 8,
-        fecha: 22,
-        abreEspecial: 9,
-        fechaEspecial: 21,
-        diasEspeciais: [0]
-    },
-    {
-        nome: "Olegário Maciel",
-        statusId: "status-olegario",
-        abre: 10,
-        fecha: 22,
-        abreEspecial: 9,
-        fechaEspecial: 21,
-        diasEspeciais: [0, 6]
-    },
-    {
-        nome: "São Pedro",
-        statusId: "status-saopedro",
-        abre: 9,
-        fecha: 21,
-        abreEspecial: 8,
-        fechaEspecial: 20,
-        diasEspeciais: [0, 6]
+        return {
+            ano: Number(valores.year),
+            mes: Number(valores.month),
+            dia: Number(valores.day),
+            hora: Number(valores.hour) % 24,
+            minuto: Number(valores.minute)
+        };
+    } catch (erro) {
+        // Navegador muito antigo: usa o relógio do aparelho
+        return {
+            ano: agora.getFullYear(),
+            mes: agora.getMonth() + 1,
+            dia: agora.getDate(),
+            hora: agora.getHours(),
+            minuto: agora.getMinutes()
+        };
     }
-];
-
-function estaAberta(hora, abre, fecha) {
-    return hora >= abre && hora < fecha;
 }
 
-for (const loja of lojas) {
-    let abre;
-    let fecha;
+function doisDigitos(numero) {
+    return String(numero).padStart(2, "0");
+}
 
-    if (loja.diasEspeciais.includes(dia) || ehFeriado) {
-        abre = loja.abreEspecial;
-        fecha = loja.fechaEspecial;
-    } else {
-        abre = loja.abre;
-        fecha = loja.fecha;
+function ehFeriado(ano, mes, dia) {
+    const diaMes = doisDigitos(dia) + "/" + doisDigitos(mes);
+    const anoMesDia = ano + "-" + doisDigitos(mes) + "-" + doisDigitos(dia);
+    return FERIADOS_FIXOS.includes(diaMes) || FERIADOS_MOVEIS.includes(anoMesDia);
+}
+
+/* Horário de uma loja em um dia (normal ou de fim de semana/feriado) */
+function horarioDoDia(loja, ano, mes, dia) {
+    const diaDaSemana = new Date(Date.UTC(ano, mes - 1, dia)).getUTCDay();
+
+    if (loja.diasEspeciais.includes(diaDaSemana) || ehFeriado(ano, mes, dia)) {
+        return { abre: loja.abreEspecial, fecha: loja.fechaEspecial };
+    }
+    return { abre: loja.abre, fecha: loja.fecha };
+}
+
+function statusDaLoja(loja, data) {
+    const hoje = horarioDoDia(loja, data.ano, data.mes, data.dia);
+    const minutosAgora = data.hora * 60 + data.minuto;
+
+    if (minutosAgora >= hoje.abre * 60 && minutosAgora < hoje.fecha * 60) {
+        return { aberta: true, texto: "Aberta agora · fecha às " + hoje.fecha + "h" };
     }
 
-    const status = document.getElementById(loja.statusId);
-
-    if (estaAberta(hora, abre, fecha)) {
-        status.textContent = `Aberta agora · até as ${fecha}h`;
-        status.classList.add("aberta");
-    } else {
-        status.textContent = `Fechada agora · abre às ${abre}h`;
-        status.classList.add("fechada");
+    if (minutosAgora < hoje.abre * 60) {
+        return { aberta: false, texto: "Fechada agora · abre às " + hoje.abre + "h" };
     }
+
+    // Já fechou hoje: mostra o horário de abertura de amanhã
+    const amanha = new Date(Date.UTC(data.ano, data.mes - 1, data.dia + 1));
+    const horarioAmanha = horarioDoDia(loja, amanha.getUTCFullYear(), amanha.getUTCMonth() + 1, amanha.getUTCDate());
+    return { aberta: false, texto: "Fechada agora · abre amanhã às " + horarioAmanha.abre + "h" };
+}
+
+function mostrarStatusDasLojas() {
+    const data = dataEmJuizDeFora();
+    const elementos = document.querySelectorAll("[data-loja]");
+
+    for (const elemento of elementos) {
+        const loja = LOJAS.find(function (item) {
+            return item.id === elemento.dataset.loja;
+        });
+
+        if (!loja) {
+            continue;
+        }
+
+        const status = statusDaLoja(loja, data);
+        elemento.textContent = status.texto;
+        elemento.classList.remove("status-aberta", "status-fechada");
+        elemento.classList.add(status.aberta ? "status-aberta" : "status-fechada");
+    }
+}
+
+if (typeof LOJAS === "undefined") {
+    console.error("Não foi possível ler js/dados-lojas.js. Confira se o arquivo está carregado antes de lojas.js e se não falta nenhuma vírgula.");
+} else {
+    mostrarStatusDasLojas();
+    // Atualiza a cada minuto, para quem deixa a página aberta
+    setInterval(mostrarStatusDasLojas, 60000);
 }

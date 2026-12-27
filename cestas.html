@@ -4,25 +4,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cestas e presentes | Colina Mercado Gourmet</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600&display=swap">
+    <!-- Regra de segurança: o navegador só aceita arquivos do próprio site. Veja o README.md antes de mudar. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Cestas e presentes em Juiz de Fora | Colina Mercado Gourmet</title>
+    <meta name="description" content="Cestas de café da manhã, vinhos, tábuas de frios e presentes corporativos montados do seu jeito. Sem pedido mínimo, com 48 horas de antecedência.">
+    <meta name="theme-color" content="#110814">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Colina Mercado Gourmet">
+    <meta property="og:title" content="Cestas e presentes em Juiz de Fora | Colina Mercado Gourmet">
+    <meta property="og:description" content="Cestas de café da manhã, vinhos, tábuas de frios e presentes corporativos montados do seu jeito. Sem pedido mínimo, com 48 horas de antecedência.">
+    <!-- Quando o site tiver domínio, complete aqui o endereço da página e da imagem de compartilhamento (veja o README.md). -->
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="preload" href="fonts/colina-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/menu.js" defer></script>
 </head>
-
 <body>
 
-    <div class="barra-aviso">Pedidos e entregas pelo WhatsApp nas três lojas · Pix, cartões, dinheiro e voucher</div>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
 
     <header>
+        <div class="barra-aviso">Pedidos e entregas pelo WhatsApp nas três lojas · Pix, cartões, dinheiro e voucher</div>
         <div class="container cabecalho">
             <a href="index.html" class="logo"><img src="img/logo-colina-transparente-claro.svg"
-                    alt="Colina Mercado Gourmet"></a>
-            <button id="menu-botao" class="menu-botao" aria-label="Abrir menu" aria-expanded="false">☰</button>
-            <nav aria-label="Menu principal">
+                    alt="Colina Mercado Gourmet, página inicial" width="367" height="239"></a>
+            <button type="button" id="menu-botao" class="menu-botao" aria-label="Abrir menu" aria-expanded="false"
+                aria-controls="menu-principal"><span class="menu-icone"></span></button>
+            <nav id="menu-principal" class="menu-principal" aria-label="Menu principal">
                 <ul>
                     <li><a href="index.html">Início</a></li>
                     <li><a href="produtos.html">Produtos</a></li>
@@ -30,26 +43,32 @@
                     <li><a href="lojas.html">Nossas lojas</a></li>
                 </ul>
             </nav>
-            <a href="lojas.html" class="botao botao-dourado botao-cabecalho">Pedir pelo WhatsApp</a>
+            <a href="lojas.html#lojas" class="botao botao-dourado botao-cabecalho">Pedir pelo WhatsApp</a>
         </div>
     </header>
-
+    <main id="conteudo"></main>
 
     <footer>
         <div class="container rodape">
-            <img src="img/logo-colina-transparente-claro.svg" alt="Colina Mercado Gourmet" class="rodape-logo">
             <div>
-                <p class="rodape-titulo">WhatsApp</p>
-                <p>Itamar Franco · (32) 98814-9867</p>
-                <p>São Pedro · (32) 98463-9376</p>
-                <p>Olegário Maciel · (32) 99915-1522</p>
+                <img src="img/logo-colina-transparente-claro.svg" alt="Colina Mercado Gourmet" class="rodape-logo"
+                    width="367" height="239" loading="lazy">
+                <p class="rodape-frase">Empório gourmet em Juiz de Fora desde 2008.</p>
+            </div>
+            <div>
+                <p class="rodape-titulo">WhatsApp das lojas</p>
+                <ul>
+                    <li><a href="https://wa.me/5532988149867?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Colina." target="_blank" rel="noopener noreferrer">Itamar Franco · (32) 98814-9867</a></li>
+                    <li><a href="https://wa.me/5532984639376?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Colina." target="_blank" rel="noopener noreferrer">São Pedro · (32) 98463-9376</a></li>
+                    <li><a href="https://wa.me/5532999151522?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Colina." target="_blank" rel="noopener noreferrer">Olegário Maciel · (32) 99915-1522</a></li>
+                </ul>
             </div>
             <div>
                 <p class="rodape-titulo">Siga o Colina</p>
-                <a href="https://www.instagram.com/colinamercadogourmet" target="_blank">@colinamercadogourmet</a>
+                <a href="https://www.instagram.com/colinamercadogourmet/" target="_blank" rel="noopener noreferrer">@colinamercadogourmet</a>
             </div>
         </div>
-        <p class="container rodape-copy">&copy; 2026 Colina Mercado Gourmet · Juiz de Fora, MG</p>
+        <p class="container rodape-copy">&copy; Colina Mercado Gourmet · Juiz de Fora, MG</p>
     </footer>
 
 </body>

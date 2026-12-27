@@ -4,26 +4,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Colina Mercado Gourmet</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600&display=swap">
+    <!-- Regra de segurança: o navegador só aceita arquivos do próprio site. Veja o README.md antes de mudar. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Colina Mercado Gourmet | Empório gourmet em Juiz de Fora</title>
+    <meta name="description" content="Vinhos, queijos, frios, cestas e produtos importados em três lojas em Juiz de Fora. Pedidos e entregas pelo WhatsApp.">
+    <meta name="theme-color" content="#110814">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Colina Mercado Gourmet">
+    <meta property="og:title" content="Colina Mercado Gourmet | Empório gourmet em Juiz de Fora">
+    <meta property="og:description" content="Vinhos, queijos, frios, cestas e produtos importados em três lojas em Juiz de Fora. Pedidos e entregas pelo WhatsApp.">
+    <!-- Quando o site tiver domínio, complete aqui o endereço da página e da imagem de compartilhamento (veja o README.md). -->
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="preload" href="fonts/colina-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/menu.js" defer></script>
-    <script src="js/produtos.js" defer></script>
+    <script src="js/dados-lojas.js" defer></script>
+    <script src="js/dados-produtos.js" defer></script>
+    <script src="js/pedido.js" defer></script>
+    <script src="js/destaques.js" defer></script>
+    <script src="js/lojas.js" defer></script>
+    <script src="js/carrossel.js" defer></script>
 </head>
-
 <body>
 
-    <div class="barra-aviso">Pedidos e entregas pelo WhatsApp nas três lojas · Pix, cartões, dinheiro e voucher</div>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
 
     <header>
+        <div class="barra-aviso">Pedidos e entregas pelo WhatsApp nas três lojas · Pix, cartões, dinheiro e voucher</div>
         <div class="container cabecalho">
             <a href="index.html" class="logo"><img src="img/logo-colina-transparente-claro.svg"
-                    alt="Colina Mercado Gourmet"></a>
-            <button id="menu-botao" class="menu-botao" aria-label="Abrir menu" aria-expanded="false">☰</button>
-            <nav aria-label="Menu principal">
+                    alt="Colina Mercado Gourmet, página inicial" width="367" height="239"></a>
+            <button type="button" id="menu-botao" class="menu-botao" aria-label="Abrir menu" aria-expanded="false"
+                aria-controls="menu-principal"><span class="menu-icone"></span></button>
+            <nav id="menu-principal" class="menu-principal" aria-label="Menu principal">
                 <ul>
                     <li><a href="index.html" aria-current="page">Início</a></li>
                     <li><a href="produtos.html">Produtos</a></li>
@@ -31,41 +49,294 @@
                     <li><a href="lojas.html">Nossas lojas</a></li>
                 </ul>
             </nav>
-            <a href="lojas.html" class="botao botao-dourado botao-cabecalho">Pedir pelo WhatsApp</a>
+            <a href="lojas.html#lojas" class="botao botao-dourado botao-cabecalho">Pedir pelo WhatsApp</a>
         </div>
     </header>
-    
-    <main>
-        <section>
-            <h1>Colina Mercado Gourmet</h1>
-            <p>O Colina é um empório gourmet em Juiz de Fora, com três lojas pensadas para quem gosta de comer e beber
-                bem.
-                Selecionamos vinhos, queijos, frios e produtos importados com o mesmo cuidado com que você escolhe o que
-                vai à mesa, e montamos cestas especiais para presentear. Visite uma de nossas lojas ou faça seu pedido
-                pelo WhatsApp.</p>
+    <main id="conteudo">
+        <h1 class="visualmente-oculto">Colina Mercado Gourmet: empório gourmet em Juiz de Fora</h1>
+
+        <!-- CARROSSEL: cada <div class="slide"> é um destaque. -->
+        <section class="carrossel" aria-roledescription="carrossel" aria-label="Destaques do Colina">
+            <div class="carrossel-controles" hidden>
+                <button type="button" class="carrossel-pausa">Pausar</button>
+            </div>
+            <button type="button" class="carrossel-seta carrossel-anterior" aria-label="Destaque anterior" hidden>&lsaquo;</button>
+            <button type="button" class="carrossel-seta carrossel-proximo" aria-label="Próximo destaque" hidden>&rsaquo;</button>
+
+            <div class="slides" aria-live="off">
+                <div class="slide" role="group" aria-roledescription="destaque" aria-label="1 de 3">
+                    <img class="slide-fundo" src="img/fachada-olegario-maciel.jpg" alt="" width="1200" height="1600"
+                        fetchpriority="high">
+                    <div class="slide-sombra"></div>
+                    <div class="slide-conteudo">
+                        <p class="sobretitulo">Desde 2008 em Juiz de Fora</p>
+                        <h2>Qualidade e bom gosto para o seu dia a dia</h2>
+                        <p>Vinhos, queijos, frios, cestas e produtos selecionados em três lojas perto de você.</p>
+                        <a class="botao botao-dourado" href="lojas.html">Conheça nossas lojas</a>
+                    </div>
+                </div>
+
+                <div class="slide slide-dividido" role="group" aria-roledescription="destaque" aria-label="2 de 3" hidden>
+                    <div class="slide-conteudo">
+                        <p class="sobretitulo">Cestas e presentes</p>
+                        <h2>Cestas montadas do seu jeito</h2>
+                        <p>Para a família, os amigos ou a sua empresa. Sem pedido mínimo e com pelo menos 48 horas de
+                            antecedência.</p>
+                        <a class="botao botao-dourado" href="cestas.html">Montar minha cesta</a>
+                    </div>
+                    <div class="slide-foto">
+                        <!-- FOTO: troque a linha abaixo por <img src="img/banner-cestas.jpg" alt=""> -->
+                        <div class="foto-pendente foto-pendente-escura" aria-hidden="true">Foto de uma cesta</div>
+                    </div>
+                </div>
+
+                <div class="slide slide-dividido" role="group" aria-roledescription="destaque" aria-label="3 de 3" hidden>
+                    <div class="slide-conteudo">
+                        <p class="sobretitulo">Novidades da semana</p>
+                        <h2>Vinho da semana e sugestões da nossa equipe</h2>
+                        <p>Toda semana separamos rótulos e produtos especiais para você conhecer.</p>
+                        <a class="botao botao-dourado" href="#destaques">Ver os destaques</a>
+                    </div>
+                    <div class="slide-foto">
+                        <!-- FOTO: troque a linha abaixo por <img src="img/banner-vinho.jpg" alt=""> -->
+                        <div class="foto-pendente foto-pendente-escura" aria-hidden="true">Foto do vinho da semana</div>
+                    </div>
+                </div>
+            </div>
         </section>
-        <section>
-            <h2>O que você encontra</h2>
-            <ul id="lista-produtos"></ul>
+
+        <section class="secao" aria-labelledby="titulo-categorias">
+            <div class="container">
+                <p class="sobretitulo">Produtos</p>
+                <h2 class="titulo-secao" id="titulo-categorias">O que você encontra no Colina</h2>
+                <ul class="grade-categorias">
+                <li>
+                    <a class="cartao-categoria" href="produtos.html#colina">
+                        <!-- FOTO: troque a linha abaixo por
+                             <img src="img/categorias/colina.jpg" alt="" width="800" height="600" loading="lazy"> -->
+                        <div class="foto-pendente" aria-hidden="true">Foto da categoria</div>
+                        <div class="cartao-categoria-corpo">
+                            <h3>Produtos Colina</h3>
+                            <p>Feitos pela nossa equipe</p>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a class="cartao-categoria" href="produtos.html#vinhos">
+                        <!-- FOTO: troque a linha abaixo por
+                             <img src="img/categorias/vinhos.jpg" alt="" width="800" height="600" loading="lazy"> -->
+                        <div class="foto-pendente" aria-hidden="true">Foto da categoria</div>
+                        <div class="cartao-categoria-corpo">
+                            <h3>Vinhos e bebidas</h3>
+                            <p>Rótulos nacionais e importados</p>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a class="cartao-categoria" href="produtos.html#queijos">
+                        <!-- FOTO: troque a linha abaixo por
+                             <img src="img/categorias/queijos.jpg" alt="" width="800" height="600" loading="lazy"> -->
+                        <div class="foto-pendente" aria-hidden="true">Foto da categoria</div>
+                        <div class="cartao-categoria-corpo">
+                            <h3>Queijos e embutidos</h3>
+                            <p>Para tábuas e receitas</p>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a class="cartao-categoria" href="produtos.html#mercearia">
+                        <!-- FOTO: troque a linha abaixo por
+                             <img src="img/categorias/mercearia.jpg" alt="" width="800" height="600" loading="lazy"> -->
+                        <div class="foto-pendente" aria-hidden="true">Foto da categoria</div>
+                        <div class="cartao-categoria-corpo">
+                            <h3>Mercearia</h3>
+                            <p>Azeites, massas, temperos e mais</p>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a class="cartao-categoria" href="produtos.html#bomboniere">
+                        <!-- FOTO: troque a linha abaixo por
+                             <img src="img/categorias/bomboniere.jpg" alt="" width="800" height="600" loading="lazy"> -->
+                        <div class="foto-pendente" aria-hidden="true">Foto da categoria</div>
+                        <div class="cartao-categoria-corpo">
+                            <h3>Bomboniere</h3>
+                            <p>Chocolates, doces e presentes</p>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a class="cartao-categoria" href="produtos.html#saudaveis">
+                        <!-- FOTO: troque a linha abaixo por
+                             <img src="img/categorias/saudaveis.jpg" alt="" width="800" height="600" loading="lazy"> -->
+                        <div class="foto-pendente" aria-hidden="true">Foto da categoria</div>
+                        <div class="cartao-categoria-corpo">
+                            <h3>Saudáveis</h3>
+                            <p>Opções naturais e funcionais</p>
+                        </div>
+                    </a>
+                </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Os destaques vêm de js/dados-produtos.js (produtos com destaque: true). -->
+        <section class="secao secao-branca" id="destaques" aria-labelledby="titulo-destaques">
+            <div class="container">
+                <p class="sobretitulo">Novidades da semana</p>
+                <h2 class="titulo-secao" id="titulo-destaques">Destaques da semana</h2>
+                <ul class="grade-produtos" id="lista-destaques"></ul>
+                <noscript>
+                    <p class="aviso-sem-js">Para ver os destaques, ative o JavaScript do navegador ou fale com uma de
+                        nossas lojas pelo WhatsApp.</p>
+                </noscript>
+                <p class="link-mais"><a href="produtos.html">Ver todos os produtos</a></p>
+            </div>
+        </section>
+
+        <section class="secao" aria-labelledby="titulo-historia">
+            <div class="container historia">
+                <img class="historia-emblema" src="img/logo-colina-emblema.svg" alt="" width="440" height="291"
+                    loading="lazy">
+                <div class="historia-texto">
+                    <p class="sobretitulo">Nossa história</p>
+                    <h2 class="titulo-secao" id="titulo-historia">Desde 2008 à mesa de Juiz de Fora</h2>
+                    <p>Estamos no mercado desde abril de 2008. Ao longo do tempo, houve uma série de mudanças nas quais
+                        nos adequamos cada vez mais ao perfil e aos desejos de nossos clientes e consumidores.</p>
+                    <p>Hoje estamos consolidados como referência de qualidade e contemporaneidade na gastronomia local.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao secao-escura" id="nossas-lojas" aria-labelledby="titulo-lojas">
+            <div class="container">
+                <p class="sobretitulo">Nossas lojas</p>
+                <h2 class="titulo-secao" id="titulo-lojas">Três endereços, o mesmo cuidado</h2>
+                <ul class="grade-lojas">
+                <li>
+                    <article class="cartao-loja">
+                        <img class="cartao-loja-foto" src="img/fachada-itamar-franco-800.jpg"
+                            srcset="img/fachada-itamar-franco-800.jpg 800w, img/fachada-itamar-franco.jpg 1600w"
+                            sizes="(min-width: 1200px) 368px, (min-width: 768px) 31vw, calc(100vw - 48px)"
+                            alt="Fachada da loja Itamar Franco" width="800" height="600" loading="lazy">
+                        <div class="cartao-loja-corpo">
+                            <h3>Itamar Franco</h3>
+                            <p class="loja-status" data-loja="itamar"></p>
+                            <p>Av. Presidente Itamar Franco, 2760</p>
+                            <dl class="loja-horarios">
+                            <dt>Segunda a sábado</dt>
+                            <dd>8h às 22h</dd>
+                            <dt>Domingos e feriados</dt>
+                            <dd>9h às 21h</dd>
+                            </dl>
+                            <div class="loja-acoes">
+                                <a class="botao botao-dourado" href="https://wa.me/5532988149867?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Colina." target="_blank" rel="noopener noreferrer">WhatsApp<span
+                                        class="visualmente-oculto"> da loja Itamar Franco</span></a>
+                                <a class="botao botao-contorno" href="https://www.google.com/maps/search/?api=1&amp;query=Colina+Mercado+Gourmet%2C+Av.+Presidente+Itamar+Franco%2C+2760%2C+Juiz+de+Fora+-+MG"
+                                    target="_blank" rel="noopener noreferrer">Como chegar<span class="visualmente-oculto"> à loja Itamar Franco</span></a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="cartao-loja">
+                        <img class="cartao-loja-foto" src="img/fachada-sao-pedro-horizontal-800.jpg"
+                            srcset="img/fachada-sao-pedro-horizontal-800.jpg 800w, img/fachada-sao-pedro-horizontal.jpg 1600w"
+                            sizes="(min-width: 1200px) 368px, (min-width: 768px) 31vw, calc(100vw - 48px)"
+                            alt="Fachada da loja São Pedro, com o Deck" width="800" height="600" loading="lazy">
+                        <div class="cartao-loja-corpo">
+                            <h3>São Pedro</h3>
+                            <p class="loja-status" data-loja="sao-pedro"></p>
+                            <p>Alameda Engenheiro Gentil Forn, 1650</p>
+                            <dl class="loja-horarios">
+                            <dt>Segunda a sexta</dt>
+                            <dd>9h às 21h</dd>
+                            <dt>Sábados, domingos e feriados</dt>
+                            <dd>8h às 20h</dd>
+                            </dl>
+                            <p class="loja-extra">Deck com autosserviço: peça no balcão e aproveite.</p>
+                            <div class="loja-acoes">
+                                <a class="botao botao-dourado" href="https://wa.me/5532984639376?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Colina." target="_blank" rel="noopener noreferrer">WhatsApp<span
+                                        class="visualmente-oculto"> da loja São Pedro</span></a>
+                                <a class="botao botao-contorno" href="https://www.google.com/maps/search/?api=1&amp;query=Colina+Mercado+Gourmet%2C+Alameda+Engenheiro+Gentil+Forn%2C+1650%2C+Juiz+de+Fora+-+MG"
+                                    target="_blank" rel="noopener noreferrer">Como chegar<span class="visualmente-oculto"> à loja São Pedro</span></a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                <li>
+                    <article class="cartao-loja">
+                        <img class="cartao-loja-foto" src="img/fachada-olegario-maciel-800.jpg"
+                            srcset="img/fachada-olegario-maciel-800.jpg 600w, img/fachada-olegario-maciel.jpg 1200w"
+                            sizes="(min-width: 1200px) 368px, (min-width: 768px) 31vw, calc(100vw - 48px)"
+                            alt="Fachada da loja Olegário Maciel, à noite" width="600" height="800" loading="lazy">
+                        <div class="cartao-loja-corpo">
+                            <h3>Olegário Maciel</h3>
+                            <p class="loja-status" data-loja="olegario"></p>
+                            <p>Rua Olegário Maciel, 1002</p>
+                            <dl class="loja-horarios">
+                            <dt>Segunda a sexta</dt>
+                            <dd>10h às 22h</dd>
+                            <dt>Sábados, domingos e feriados</dt>
+                            <dd>9h às 21h</dd>
+                            </dl>
+                            <p class="loja-extra">Mesinhas para um café sem pressa.</p>
+                            <div class="loja-acoes">
+                                <a class="botao botao-dourado" href="https://wa.me/5532999151522?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Colina." target="_blank" rel="noopener noreferrer">WhatsApp<span
+                                        class="visualmente-oculto"> da loja Olegário Maciel</span></a>
+                                <a class="botao botao-contorno" href="https://www.google.com/maps/search/?api=1&amp;query=Colina+Mercado+Gourmet%2C+Rua+Oleg%C3%A1rio+Maciel%2C+1002%2C+Juiz+de+Fora+-+MG"
+                                    target="_blank" rel="noopener noreferrer">Como chegar<span class="visualmente-oculto"> à loja Olegário Maciel</span></a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="secao secao-branca" aria-label="Entregas, cestas e pagamento">
+            <div class="container grade-info">
+                <div>
+                    <h2>Entregas</h2>
+                    <p>As três lojas entregam a partir de 30 minutos depois da abertura até 30 minutos antes do
+                        fechamento. Consulte os bairros atendidos e a taxa pelo WhatsApp da loja.</p>
+                </div>
+                <div>
+                    <h2>Cestas sob medida</h2>
+                    <p>Sem pedido mínimo. Encomende com pelo menos 48 horas de antecedência e personalize como quiser.
+                        <a href="cestas.html">Conheça as cestas</a>.</p>
+                </div>
+                <div>
+                    <h2>Pagamento</h2>
+                    <p>Pix, cartão de crédito e de débito, dinheiro e voucher.</p>
+                </div>
+            </div>
         </section>
     </main>
 
     <footer>
         <div class="container rodape">
-            <img src="img/logo-colina-transparente-claro.svg" alt="Colina Mercado Gourmet" class="rodape-logo">
             <div>
-                <p class="rodape-titulo">WhatsApp</p>
-                <p>Itamar Franco · (32) 98814-9867</p>
-                <p>São Pedro · (32) 98463-9376</p>
-                <p>Olegário Maciel · (32) 99915-1522</p>
+                <img src="img/logo-colina-transparente-claro.svg" alt="Colina Mercado Gourmet" class="rodape-logo"
+                    width="367" height="239" loading="lazy">
+                <p class="rodape-frase">Empório gourmet em Juiz de Fora desde 2008.</p>
+            </div>
+            <div>
+                <p class="rodape-titulo">WhatsApp das lojas</p>
+                <ul>
+                    <li><a href="https://wa.me/5532988149867?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Colina." target="_blank" rel="noopener noreferrer">Itamar Franco · (32) 98814-9867</a></li>
+                    <li><a href="https://wa.me/5532984639376?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Colina." target="_blank" rel="noopener noreferrer">São Pedro · (32) 98463-9376</a></li>
+                    <li><a href="https://wa.me/5532999151522?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Colina." target="_blank" rel="noopener noreferrer">Olegário Maciel · (32) 99915-1522</a></li>
+                </ul>
             </div>
             <div>
                 <p class="rodape-titulo">Siga o Colina</p>
-                <a href="https://www.instagram.com/colinamercadogourmet" target="_blank">@colinamercadogourmet</a>
+                <a href="https://www.instagram.com/colinamercadogourmet/" target="_blank" rel="noopener noreferrer">@colinamercadogourmet</a>
             </div>
         </div>
-        <p class="container rodape-copy">&copy; 2026 Colina Mercado Gourmet · Juiz de Fora, MG</p>
+        <p class="container rodape-copy">&copy; Colina Mercado Gourmet · Juiz de Fora, MG</p>
     </footer>
+
 </body>
 
 </html>
