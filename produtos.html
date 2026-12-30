@@ -25,7 +25,10 @@
     <script src="js/menu.js" defer></script>
     <script src="js/dados-lojas.js" defer></script>
     <script src="js/dados-produtos.js" defer></script>
+    <script src="js/dados-vinhos.js" defer></script>
     <script src="js/pedido.js" defer></script>
+    <script src="js/vinhos.js" defer></script>
+    <script src="js/filtros-vinhos.js" defer></script>
     <script src="js/produtos.js" defer></script>
 </head>
 <body>
@@ -63,7 +66,7 @@
                 WhatsApp na loja mais perto de você.</p>
         </div>
 
-        <!-- Os produtos vêm de js/dados-produtos.js. -->
+        <!-- Os produtos vêm de js/dados-produtos.js e os vinhos, de js/dados-vinhos.js. -->
         <section class="container secao-produtos" aria-labelledby="categoria-nome">
             <div class="abas" id="abas-categorias" role="group" aria-label="Categorias" hidden></div>
 
@@ -71,6 +74,10 @@
                 <h2 id="categoria-nome">Todos os produtos</h2>
                 <p id="categoria-descricao"></p>
             </div>
+
+            <!-- Filtros de país, região, uva e tipo: montados por js/filtros-vinhos.js.
+                 Só aparecem na categoria "Vinhos e bebidas". -->
+            <div class="filtros-vinhos" id="filtros-vinhos" role="group" aria-label="Filtrar os vinhos" hidden></div>
 
             <div class="barra-filtro" id="barra-filtro" hidden>
                 <p id="contagem-produtos" aria-live="polite"></p>
@@ -80,6 +87,7 @@
 
             <ul class="grade-produtos" id="lista-produtos"></ul>
             <p class="aviso-vazio" id="sem-produtos" hidden></p>
+            <p class="aviso-idade">Bebidas alcoólicas: venda proibida para menores de 18 anos. Beba com moderação.</p>
             <noscript>
                 <p class="aviso-sem-js">Para ver os produtos, ative o JavaScript do navegador ou fale com uma de nossas
                     lojas pelo WhatsApp.</p>

@@ -49,11 +49,11 @@ function criarCartaoProduto(produto, nivelTitulo) {
     if (produto.foto) {
         const foto = document.createElement("img");
         foto.className = "cartao-produto-foto";
-        foto.src = produto.foto;
         foto.alt = produto.nome;
-        foto.loading = "lazy";
         foto.width = 400;
         foto.height = 400;
+        foto.loading = "lazy";
+        foto.src = produto.foto;
         cartao.appendChild(foto);
     } else {
         const semFoto = document.createElement("div");

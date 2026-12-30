@@ -1,8 +1,9 @@
 /* =========================================================
    DESTAQUES DA SEMANA (PÁGINA INICIAL)
-   Mostra os produtos marcados com destaque: true em
-   dados-produtos.js (no máximo 4, na ordem da lista).
-   Se nenhum estiver marcado, a seção some da página.
+   Mostra os vinhos e os produtos marcados com destaque: true
+   em dados-vinhos.js e dados-produtos.js (no máximo 4, com os
+   vinhos primeiro). Se nenhum estiver marcado, a seção some
+   da página.
    ========================================================= */
 
 function mostrarDestaques() {
@@ -19,7 +20,7 @@ function mostrarDestaques() {
         return;
     }
 
-    const destaques = PRODUTOS.filter(function (produto) {
+    const destaques = listarVinhos().concat(PRODUTOS).filter(function (produto) {
         return produto.destaque;
     }).slice(0, 4);
 
@@ -29,7 +30,7 @@ function mostrarDestaques() {
     }
 
     for (const produto of destaques) {
-        lista.appendChild(criarCartaoProduto(produto, "h3"));
+        lista.appendChild(criarCartao(produto, "h3"));
     }
 }
 

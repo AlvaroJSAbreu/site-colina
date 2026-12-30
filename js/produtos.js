@@ -1,12 +1,15 @@
 /* =========================================================
    PÁGINA DE PRODUTOS
    Monta as abas de categoria, o filtro "Só importados" e a
-   lista de produtos. Os produtos ficam em dados-produtos.js.
+   lista de produtos. Os produtos ficam em dados-produtos.js e
+   os vinhos em dados-vinhos.js. Na categoria "Vinhos e bebidas"
+   aparecem também os filtros de filtros-vinhos.js.
    Um link como produtos.html#vinhos já abre a categoria certa.
    ========================================================= */
 
 function iniciarPaginaProdutos() {
     const areaAbas = document.getElementById("abas-categorias");
+    const areaFiltrosVinhos = document.getElementById("filtros-vinhos");
     const barraFiltro = document.getElementById("barra-filtro");
     const botaoImportados = document.getElementById("filtro-importados");
     const titulo = document.getElementById("categoria-nome");
@@ -29,6 +32,8 @@ function iniciarPaginaProdutos() {
     };
     const opcoes = [TODAS].concat(CATEGORIAS);
     const botoesCategoria = [];
+    const vinhos = listarVinhos();
+    let filtrosVinhos = null;
 
     let categoriaAtual = TODAS;
     let soImportados = false;
@@ -47,6 +52,10 @@ function iniciarPaginaProdutos() {
 
         areaAbas.appendChild(botao);
         botoesCategoria.push(botao);
+    }
+
+    if (vinhos.length > 0) {
+        filtrosVinhos = criarFiltrosVinhos(areaFiltrosVinhos, vinhos, mostrarProdutos);
     }
 
     botaoImportados.addEventListener("click", function () {
@@ -81,22 +90,36 @@ function iniciarPaginaProdutos() {
 
         titulo.textContent = categoria.nome;
         descricao.textContent = categoria.descricao;
+        areaFiltrosVinhos.hidden = categoria.id !== "vinhos" || !filtrosVinhos;
         mostrarProdutos();
     }
 
+    // Os vinhos abrem a categoria deles; em "Todos os produtos", ficam no fim da lista
+    function produtosDaCategoria() {
+        if (categoriaAtual.id === "vinhos") {
+            return vinhos.concat(PRODUTOS);
+        }
+        return PRODUTOS.concat(vinhos);
+    }
+
     function mostrarProdutos() {
-        const escolhidos = PRODUTOS.filter(function (produto) {
+        const filtrandoVinhos = categoriaAtual.id === "vinhos" && filtrosVinhos && filtrosVinhos.temFiltro();
+
+        const escolhidos = produtosDaCategoria().filter(function (produto) {
             const daCategoria = categoriaAtual.id === "todos" || produto.categoria === categoriaAtual.id;
-            return daCategoria && (!soImportados || produto.importado);
+            const passaNoImportado = !soImportados || produto.importado;
+            const passaNosFiltros = !filtrandoVinhos || (produto.ehVinho && filtrosVinhos.combina(produto));
+            return daCategoria && passaNoImportado && passaNosFiltros;
         });
 
         lista.textContent = "";
         for (const produto of escolhidos) {
-            lista.appendChild(criarCartaoProduto(produto, "h3"));
+            lista.appendChild(criarCartao(produto, "h3"));
         }
 
         const quantidade = escolhidos.length;
-        let texto = quantidade === 1 ? "1 produto" : quantidade + " produtos";
+        const nomeDoItem = filtrandoVinhos ? "vinho" : "produto";
+        let texto = quantidade + " " + nomeDoItem + (quantidade === 1 ? "" : "s");
         if (soImportados) {
             texto += quantidade === 1 ? " importado" : " importados";
         }
@@ -120,3 +143,4 @@ function iniciarPaginaProdutos() {
 }
 
 iniciarPaginaProdutos();
+document.querySelector(".secao-produtos").classList.add("pronta");

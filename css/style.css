@@ -10,11 +10,12 @@
    7. Carrossel
    8. Cartões (categorias, produtos, lojas)
    9. Página de produtos
-   10. Página de cestas
-   11. Rodapé
-   12. Telas maiores (@media)
-   13. Modo de alto contraste
-   14. Movimento reduzido
+   10. Janela de detalhes do vinho
+   11. Página de cestas
+   12. Rodapé
+   13. Telas maiores (@media)
+   14. Modo de alto contraste
+   15. Movimento reduzido
    ========================================================= */
 
 
@@ -847,6 +848,82 @@ img.cartao-produto-foto {
     color: var(--texto-suave);
 }
 
+/* Vinhos: foto com a bandeira do país e cartão que abre a janela de detalhes */
+.foto-vinho {
+    position: relative;
+    background-color: var(--fundo);
+}
+
+.foto-vinho-garrafa {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+img.foto-vinho-garrafa {
+    display: block;
+}
+
+.bandeira {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 28px;
+    height: 21px;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(17, 8, 20, 0.18);
+}
+
+.cartao-vinho {
+    position: relative;
+}
+
+.cartao-vinho:hover {
+    border-color: var(--dourado);
+}
+
+.cartao-vinho-abrir {
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* O botão do nome cobre o cartão inteiro, então clicar na foto também abre */
+.cartao-vinho-abrir::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.cartao-vinho-abrir:focus-visible {
+    outline: none;
+}
+
+.cartao-vinho-abrir:focus-visible::after {
+    outline: 3px solid var(--escuro);
+    outline-offset: 3px;
+}
+
+.cartao-vinho-detalhes {
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--escuro);
+    text-decoration: underline;
+    text-decoration-color: var(--dourado);
+    text-underline-offset: 4px;
+}
+
+/* O menu de pedido fica por cima do botão que cobre o cartão */
+.cartao-vinho .pedido {
+    position: relative;
+    z-index: 1;
+}
+
 /* Menu "Pedir pelo WhatsApp" de cada produto */
 .pedido {
     margin-top: auto;
@@ -1099,6 +1176,90 @@ img.cartao-produto-foto {
     color: var(--dourado);
 }
 
+.abas[hidden],
+.barra-filtro[hidden],
+.filtros-vinhos[hidden] {
+    display: none;
+}
+
+/* Filtros dos vinhos: país, região, uva e tipo */
+.filtros-vinhos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.filtro-campo {
+    position: relative;
+}
+
+.filtro-campo label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.filtro-campo select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 34px 0 12px;
+    border: 1px solid var(--escuro);
+    border-radius: var(--raio);
+    background-color: var(--branco);
+    color: var(--escuro);
+    font-family: var(--fonte-texto);
+    font-size: 16px;
+    text-overflow: ellipsis;
+    appearance: none;
+    cursor: pointer;
+}
+
+/* setinha do campo */
+.filtro-campo::after {
+    content: "";
+    position: absolute;
+    right: 14px;
+    bottom: 21px;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid var(--dourado-texto);
+    pointer-events: none;
+}
+
+.filtro-campo select.filtro-ativo {
+    border-width: 2px;
+    border-color: var(--dourado-texto);
+    font-weight: 600;
+}
+
+.limpar-filtros {
+    grid-column: 1 / -1;
+    justify-self: start;
+    min-height: 44px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--dourado-texto);
+    font-family: var(--fonte-texto);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
+.limpar-filtros:hover {
+    color: var(--escuro);
+}
+
+.aviso-idade {
+    margin: 24px 0 0;
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
 .categoria-atual h2 {
     margin-bottom: 6px;
     font-size: 1.8rem;
@@ -1118,8 +1279,160 @@ img.cartao-produto-foto {
     padding-bottom: 72px;
 }
 
+/* Enquanto o JavaScript monta a lista, a seção guarda o lugar dela sem
+   mostrar nada, para a página não "pular". Quando fica pronta, js/produtos.js
+   põe a classe "pronta". Se algo falhar, ela aparece sozinha em 3 segundos. */
+@media (scripting: enabled) {
 
-/* 10. Página de cestas ------------------------------------ */
+    .secao-produtos:not(.pronta) {
+        min-height: 100vh;
+        visibility: hidden;
+        animation: mostrar-secao 0s 3s forwards;
+    }
+}
+
+@keyframes mostrar-secao {
+    to {
+        visibility: visible;
+    }
+}
+
+
+/* 10. Janela de detalhes do vinho ------------------------- */
+
+/* Com a janela aberta, a página de trás não rola */
+html:has(.janela-vinho[open]) {
+    overflow: hidden;
+}
+
+.janela-vinho {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: 0;
+    border: none;
+    background-color: var(--branco);
+    color: var(--texto);
+    overflow: hidden;
+}
+
+.janela-vinho::backdrop {
+    background-color: rgba(17, 8, 20, 0.75);
+}
+
+.janela-vinho-conteudo {
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.janela-vinho .foto-vinho-garrafa {
+    height: 300px;
+    aspect-ratio: auto;
+    object-fit: contain;
+}
+
+.janela-vinho .bandeira {
+    top: 16px;
+    left: 16px;
+    width: 40px;
+    height: 30px;
+}
+
+.janela-vinho-fechar {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--escuro);
+    box-shadow: 0 0 0 5px var(--branco);
+    cursor: pointer;
+}
+
+/* o X do botão, desenhado com duas linhas */
+.janela-vinho-fechar::before,
+.janela-vinho-fechar::after {
+    content: "";
+    position: absolute;
+    top: 21px;
+    left: 13px;
+    width: 18px;
+    height: 2px;
+    border-radius: 1px;
+    background-color: var(--claro);
+}
+
+.janela-vinho-fechar::before {
+    transform: rotate(45deg);
+}
+
+.janela-vinho-fechar::after {
+    transform: rotate(-45deg);
+}
+
+.janela-vinho-fechar:hover {
+    background-color: var(--escuro-painel);
+}
+
+.janela-vinho-texto {
+    padding: 24px 24px 32px;
+}
+
+.janela-vinho-texto h2 {
+    margin-bottom: 14px;
+    font-size: 1.8rem;
+}
+
+.janela-vinho-sobre {
+    margin-bottom: 20px;
+}
+
+.ficha-vinho {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    margin: 0 0 24px;
+    border-top: 1px solid var(--borda);
+    font-size: 14px;
+}
+
+.ficha-vinho dt,
+.ficha-vinho dd {
+    margin: 0;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--borda);
+}
+
+.ficha-vinho dt {
+    padding-right: 20px;
+    font-weight: 600;
+}
+
+.janela-vinho-pedir {
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.janela-vinho-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.janela-vinho-nota {
+    margin: 0;
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+
+/* 11. Página de cestas ------------------------------------ */
 
 .abertura-dividida {
     display: flex;
@@ -1234,7 +1547,7 @@ img.cartao-produto-foto {
 }
 
 
-/* 11. Rodapé ---------------------------------------------- */
+/* 12. Rodapé ---------------------------------------------- */
 
 footer {
     background-color: var(--escuro);
@@ -1313,7 +1626,7 @@ footer a:hover {
 }
 
 
-/* 12. Telas maiores --------------------------------------- */
+/* 13. Telas maiores --------------------------------------- */
 
 @media (min-width: 600px) {
 
@@ -1362,6 +1675,13 @@ footer a:hover {
 
     .grade-ocasioes p {
         font-size: 15px;
+    }
+
+    .bandeira {
+        top: 14px;
+        left: 14px;
+        width: 36px;
+        height: 27px;
     }
 }
 
@@ -1423,6 +1743,40 @@ footer a:hover {
         grid-template-columns: repeat(3, 1fr);
     }
 
+    .filtros-vinhos {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    /* A janela vira um painel no meio da tela: foto de um lado, texto do outro */
+    .janela-vinho {
+        width: min(960px, calc(100vw - 48px));
+        height: fit-content;
+        max-height: calc(100vh - 48px);
+    }
+
+    .janela-vinho-conteudo {
+        display: grid;
+        grid-template-columns: 5fr 7fr;
+        height: auto;
+        max-height: calc(100vh - 48px);
+    }
+
+    .janela-vinho .foto-vinho-garrafa {
+        height: 100%;
+        min-height: 480px;
+        object-fit: cover;
+    }
+
+    .janela-vinho-texto {
+        padding: 40px 40px 36px;
+    }
+
+    .janela-vinho-texto h2 {
+        padding-right: 40px;
+        font-size: 2.2rem;
+    }
+
     .abertura-texto {
         padding: 72px 48px 72px max(48px, calc((100vw - var(--largura-max)) / 2 + 24px));
     }
@@ -1472,7 +1826,7 @@ footer a:hover {
 }
 
 
-/* 13. Modo de alto contraste do Windows ------------------- */
+/* 14. Modo de alto contraste do Windows ------------------- */
 
 @media (forced-colors: active) {
 
@@ -1484,7 +1838,7 @@ footer a:hover {
 }
 
 
-/* 14. Movimento reduzido ---------------------------------- */
+/* 15. Movimento reduzido ---------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
 
