@@ -2,6 +2,7 @@
    DADOS DOS PRODUTOS
    É aqui que se cadastram os produtos do site.
    Os produtos abaixo são EXEMPLOS: troque pelos produtos reais.
+   Os vinhos ficam em outro arquivo: dados-vinhos.js.
 
    Cada produto tem:
    - categoria:  o "id" de uma das categorias (lista CATEGORIAS)
@@ -56,10 +57,7 @@ const PRODUTOS = [
     { categoria: "colina", nome: "Tábua de frios", descricao: "Queijos e embutidos montados sob encomenda", importado: false, foto: "", destaque: true, etiqueta: "Sob encomenda" },
     { categoria: "colina", nome: "Cesta de café da manhã", descricao: "Montada do seu jeito, com 48 horas de antecedência", importado: false, foto: "", destaque: true, etiqueta: "Personalizada" },
 
-    // Vinhos e bebidas
-    { categoria: "vinhos", nome: "Vinho tinto", descricao: "Rótulo, país e uva", importado: true, foto: "", destaque: true, etiqueta: "Vinho da semana" },
-    { categoria: "vinhos", nome: "Vinho branco", descricao: "Rótulo, país e uva", importado: true, foto: "", destaque: false, etiqueta: "" },
-    { categoria: "vinhos", nome: "Vinho rosé", descricao: "Rótulo, país e uva", importado: true, foto: "", destaque: false, etiqueta: "" },
+    // Vinhos e bebidas (os vinhos ficam em dados-vinhos.js)
     { categoria: "vinhos", nome: "Espumante", descricao: "Rótulo e país", importado: false, foto: "", destaque: false, etiqueta: "" },
     { categoria: "vinhos", nome: "Cerveja especial", descricao: "Marca e estilo", importado: false, foto: "", destaque: false, etiqueta: "" },
     { categoria: "vinhos", nome: "Destilado", descricao: "Marca e tipo", importado: true, foto: "", destaque: false, etiqueta: "" },
