@@ -16,9 +16,11 @@ O Álvaro está aprendendo HTML, CSS e JavaScript enquanto constrói este site.
 - `index.html`, `produtos.html`, `cestas.html`, `lojas.html` e `404.html`: as páginas, na raiz. Todas têm o mesmo `<head>`, cabeçalho e rodapé; ao criar uma página nova, copie esses blocos de uma página existente.
 - `css/style.css`: um único arquivo de estilo, escrito primeiro para o celular (`@media (min-width: ...)` para telas maiores). Cores, fontes e larguras ficam nas variáveis do `:root`; use sempre `var(--nome)` em vez de repetir valores.
 - `js/dados-produtos.js`: `CATEGORIAS` e `PRODUTOS`. Os produtos atuais são exemplos que a família vai trocar.
+- `js/dados-vinhos.js`: `VINHOS`, `BANDEIRAS` (país e arquivo da bandeira) e `UVAS_COM_VARIOS_NOMES` (sinônimos que contam como a mesma uva no filtro).
 - `js/dados-lojas.js`: `LOJAS` (WhatsApp e horários), `FERIADOS_FIXOS` e `FERIADOS_MOVEIS` (cadastrados até 2028).
-- `js/pedido.js` (cartão de produto e menu de pedido), `js/produtos.js`, `js/destaques.js`, `js/lojas.js` (aberta/fechada no fuso America/Sao_Paulo), `js/carrossel.js` e `js/menu.js`. Os scripts são carregados com `defer`, os de dados antes dos que os usam.
+- `js/pedido.js` (cartão de produto e menu de pedido), `js/vinhos.js` (cartão do vinho, bandeira e janela de detalhes com `<dialog>`), `js/filtros-vinhos.js` (país, região, uva e tipo), `js/produtos.js`, `js/destaques.js`, `js/lojas.js` (aberta/fechada no fuso America/Sao_Paulo), `js/carrossel.js` e `js/menu.js`. Os scripts são carregados com `defer`, os de dados antes dos que os usam.
 - `fonts/`: Montserrat e "Colina Display" (a Playfair Display reduzida às letras usadas; a licença OFL pede outro nome para versões modificadas). Não use o Google Fonts.
+- `img/vinhos/` (1200 × 1200, fundo `#F7F5F0`) e `img/vinhos/pequenas/` (480 × 480, mesmo nome), e `img/bandeiras/` (SVG do projeto flag-icons, licença MIT).
 - `img/`: imagens otimizadas para a web. Arquivos `.heic` são originais do iPhone e ficam fora do Git.
 - `robots.txt` e `_headers` (cabeçalhos de segurança para Netlify ou Cloudflare Pages).
 - O visual segue o protótipo aprovado: preto `#110814`, dourado `#D3AC5B`, fundo `#F7F5F0`, títulos em Colina Display e textos em Montserrat.
@@ -36,7 +38,8 @@ O Álvaro está aprendendo HTML, CSS e JavaScript enquanto constrói este site.
 ## Regras do negócio
 
 - Pedidos e encomendas são feitos pelo WhatsApp de cada loja, com a mensagem começando por `Olá! Vim pelo site do Colina` no link `wa.me`.
-- O site não mostra preços enquanto for só vitrine.
+- O site não mostra preços enquanto for só vitrine. Não coloque preços em `js/dados-vinhos.js`: o arquivo é público.
+- Uvas, região e teor dos vinhos vêm da ficha do produtor ou da importadora. Não invente dado de vinho: se não souber, deixe `""`.
 - Horários, endereços e feriados devem ser confirmados com a Lídia antes de qualquer mudança. Os horários aparecem em `js/dados-lojas.js`, `index.html`, `lojas.html` e no JSON-LD do fim de `lojas.html`.
 
 ## Fluxo de trabalho
