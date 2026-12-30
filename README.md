@@ -8,6 +8,9 @@ Site das três lojas do Colina Mercado Gourmet em Juiz de Fora: Itamar Franco, S
 - **Produtos:** nomes, descrições e fotos, em `js/dados-produtos.js`. Os produtos que estão lá são exemplos. Os vinhos já estão cadastrados em `js/dados-vinhos.js`.
 - **Lambrusco Rosso e Lambrusco Bianco:** falta a marca. Com ela, dá para completar a foto, o produtor e o teor alcoólico.
 - **Pipa Rosa Tradição:** falta a região, que está no contrarrótulo.
+- **Valpolicella Ripasso:** falta a marca, e com ela a foto, o produtor e o teor alcoólico.
+- **Casa al Pruno:** falta saber qual é o vinho (Valpolicella Superiore, Ripasso ou Amarone), que está escrito no rótulo. Depois disso entram a foto e o resto da ficha.
+- **Um terceiro tinto da Prunotto, do Piemonte:** ainda não está no site, porque falta o nome que aparece no rótulo.
 - **Conferência dos vinhos com as garrafas da loja**, principalmente uvas, tampa e desenho do rótulo.
 - **Fotos das categorias**, na página inicial (`index.html`).
 - **Fotos dos destaques 2 e 3 do carrossel**, na página inicial (`index.html`).
